@@ -13,6 +13,7 @@ from machine_learning_engineering.sub_agents.ensemble import agent as ensemble_a
 from machine_learning_engineering.sub_agents.submission import agent as submission_agent_module
 
 from machine_learning_engineering import prompt
+from machine_learning_engineering.shared_libraries import config
 
 
 def save_state(
@@ -41,10 +42,11 @@ mle_pipeline_agent = agents.SequentialAgent(
 
 # For ADK tools compatibility, the root agent must be named `root_agent`
 root_agent = agents.Agent(
-    model=os.getenv("ROOT_AGENT_MODEL"),
+    model=config.get_litellm_model(),
     name="mle_frontdoor_agent",
     instruction=prompt.FRONTDOOR_INSTRUCTION,
     global_instruction=prompt.SYSTEM_INSTRUCTION,
     sub_agents=[mle_pipeline_agent],
     generate_content_config=types.GenerateContentConfig(temperature=0.01),
 )
+

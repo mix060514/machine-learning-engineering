@@ -12,7 +12,6 @@ from google.adk.agents import callback_context as callback_context_module
 from google.adk.models import llm_response as llm_response_module
 from google.adk.models import llm_request as llm_request_module
 from google.genai import types
-from google.adk.tools.google_search_tool import google_search
 
 from machine_learning_engineering.sub_agents.initialization import prompt
 from machine_learning_engineering.shared_libraries import debug_util
@@ -338,7 +337,7 @@ def get_check_data_use_instruction(
 
 
 task_summarization_agent = agents.Agent(
-    model=config.CONFIG.agent_model,
+    model=config.get_litellm_model(),
     name="task_summarization_agent",
     description="Summarize the task description.",
     instruction=prompt.SUMMARIZATION_AGENT_INSTR,
@@ -351,11 +350,10 @@ task_summarization_agent = agents.Agent(
 init_parallel_sub_agents = []
 for k in range(config.CONFIG.num_solutions):
     model_retriever_agent = agents.Agent(
-        model=config.CONFIG.agent_model,
+        model=config.get_litellm_model(),
         name=f"model_retriever_agent_{k+1}",
         description="Retrieve effective models for solving a given task.",
         instruction=get_model_retriever_agent_instruction,
-        tools=[google_search],
         before_model_callback=check_model_finish,
         after_model_callback=get_model_candidates,
         generate_content_config=types.GenerateContentConfig(

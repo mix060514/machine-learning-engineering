@@ -3,6 +3,17 @@
 import dataclasses
 import os
 
+from google.adk.models.lite_llm import LiteLlm
+
+
+def get_litellm_model():
+    """Create LiteLLM model configured for LM Studio."""
+    return LiteLlm(
+        'openai/local',
+        api_base=os.environ.get('LM_STUDIO_API_BASE', 'http://localhost:1234/v1'),
+        api_key="lm-studio",
+    )
+
 
 @dataclasses.dataclass
 class DefaultConfig:
@@ -12,7 +23,7 @@ class DefaultConfig:
     task_type: str = "Tabular Regression"  # The type of machine learning problem.
     lower: bool = True  # True if a lower value of the metric is better.
     workspace_dir: str = "./machine_learning_engineering/workspace/"  # Directory used for saving intermediate outputs, results, logs.
-    agent_model: str = os.environ.get("ROOT_AGENT_MODEL", "gemini-2.0-flash-001")  # Name the LLM model to be used by the agent.
+    agent_model: str = "litellm/local"  # Placeholder - actual model created via get_litellm_model().
     task_description: str = ""  # The detailed description of the task.
     task_summary: str = ""  # The concise summary of the task.
     start_time: float = 0.0  # Timestamp indicating the start time of the task. Typically represented in seconds since the epoch.

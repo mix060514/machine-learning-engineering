@@ -12,13 +12,17 @@ from google.adk.models import llm_response
 def get_text_from_response(
     response: llm_response.LlmResponse,
 ) -> str:
-  """Extracts text from response."""
+  """Extracts text from response, excluding thought/reasoning parts."""
   final_text = ""
   if response.content and response.content.parts:
     num_parts = len(response.content.parts)
     for i in range(num_parts):
-        if hasattr(response.content.parts[i], "text"):
-            final_text += response.content.parts[i].text
+        part = response.content.parts[i]
+        # Skip thought/reasoning parts - model can think, we just extract the actual output
+        if hasattr(part, "thought") and part.thought:
+            continue
+        if hasattr(part, "text"):
+            final_text += part.text
   return final_text
 
 

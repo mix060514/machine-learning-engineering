@@ -8,7 +8,6 @@ from google.adk.agents import callback_context as callback_context_module
 from google.adk.models import llm_response as llm_response_module
 from google.adk.models import llm_request as llm_request_module
 from google.genai import types
-from google.adk.tools.google_search_tool import google_search
 
 from machine_learning_engineering.shared_libraries import debug_prompt
 from machine_learning_engineering.shared_libraries import code_util
@@ -207,7 +206,7 @@ def get_debug_inner_loop_agent(
 ) -> agents.LoopAgent:
     """Gets the debug_inner_loop_agent."""
     bug_summary_agent = agents.Agent(
-        model=config.CONFIG.agent_model,
+        model=config.get_litellm_model(),
         name=code_util.get_name_with_prefix_and_suffix(
             base_name="bug_summary_agent",
             prefix=prefix,
@@ -229,7 +228,7 @@ def get_debug_inner_loop_agent(
         include_contents="none",
     )
     debug_agent = agents.Agent(
-        model=config.CONFIG.agent_model,
+        model=config.get_litellm_model(),
         name=code_util.get_name_with_prefix_and_suffix(
             base_name="debug_agent",
             prefix=prefix,
@@ -240,7 +239,6 @@ def get_debug_inner_loop_agent(
             get_debug_agent_instruction,
             prefix=prefix,
         ),
-        tools=[google_search],
         before_model_callback=check_bug_existence,
         after_model_callback=get_code_from_response,
         generate_content_config=types.GenerateContentConfig(
@@ -287,7 +285,7 @@ def get_run_and_debug_agent(
     else:
         use_data_leakage_checker = config.CONFIG.use_data_leakage_checker
     run_agent = agents.Agent(
-        model=config.CONFIG.agent_model,
+        model=config.get_litellm_model(),
         name=code_util.get_name_with_prefix_and_suffix(
             base_name="agent",
             prefix=prefix,

@@ -1,3 +1,11 @@
+> **Fork Notice**: This project is based on the [Machine Learning Engineering example](https://github.com/google/adk-samples/tree/63ad1c5fcce9ac6d917382d789eb4cb76929d5e5/python/agents/machine-learning-engineering) from [google/adk-samples](https://github.com/google/adk-samples).
+>
+> **Modifications**:
+> - Uses **uv** instead of Poetry for dependency management
+> - Uses **LM Studio + LiteLLM** instead of Google Gemini for LLM inference
+>
+> Licensed under Apache License 2.0 (same as original project).
+
 # Machine Learning Engineering with Multiple Agents (MLE-STAR)
 
 ## Overview
